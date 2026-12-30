@@ -1,0 +1,6 @@
+{
+  "name": "FocusStandby",
+  "description": "OLED auto-standby focus timer with 3-app study dock, app blocker, YouTube Shorts filter, and synced notification blocker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

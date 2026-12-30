@@ -1,0 +1,183 @@
+<resources>
+    <string name="app_name">FocusStandby</string>
+
+    <!-- Services & Receivers -->
+    <string name="accessibility_service_label">FocusStandby Blocker</string>
+    <string name="accessibility_service_description">Enforces App Lock, YouTube Shorts filtering, 24/7 adult website blocking, and uninstall protection for FocusStandby.</string>
+    <string name="notification_listener_label">FocusStandby Notification Filter</string>
+    <string name="notification_channel_timer_name">Active Focus Timer</string>
+    <string name="notification_channel_timer_desc">Shows the running Pomodoro, custom countdown, or stopwatch in the background.</string>
+    <string name="notification_channel_alerts_name">Session Alerts</string>
+    <string name="notification_channel_alerts_desc">Alerts when a focus or break phase finishes.</string>
+
+    <string name="device_admin_label">FocusStandby Protection</string>
+    <string name="device_admin_description">Prevents accidental or unauthorized uninstallation while Disable App Uninstall is turned on inside FocusStandby.</string>
+    <string name="device_admin_prompt_explanation">Enable Device Admin to prevent FocusStandby from being uninstalled while uninstall protection is active.</string>
+
+    <!-- Minimal floating timer mode labels -->
+    <string name="label_mode_focus">FOCUS</string>
+    <string name="label_mode_break">BREAK</string>
+    <string name="label_mode_timer">TIMER</string>
+    <string name="label_mode_stopwatch">STOPWATCH</string>
+    <string name="label_mode_paused">PAUSED</string>
+    <string name="mode_label_cd">Current mode %1$s. Tap to switch between Pomodoro, Custom Timer, and Stopwatch.</string>
+    <string name="timer_box_cd">Timer %1$s. Tap to start or pause. Long-press to reset.</string>
+
+    <!-- Modes -->
+    <string name="mode_pomodoro">Pomodoro</string>
+    <string name="mode_custom">Custom</string>
+    <string name="mode_stopwatch">Stopwatch</string>
+
+    <!-- Phases -->
+    <string name="phase_pomodoro_focus">FOCUS</string>
+    <string name="phase_pomodoro_break">BREAK</string>
+    <string name="phase_custom_timer">TIMER</string>
+    <string name="phase_stopwatch">STOPWATCH</string>
+    <string name="phase_paused">PAUSED</string>
+
+    <!-- Settings button & panel -->
+    <string name="settings_button_cd">Open settings and protection controls</string>
+    <string name="settings_title">SETTINGS</string>
+    <string name="settings_close_cd">Close settings</string>
+    <string name="settings_section_timer">TIMER CONTROLS</string>
+    <string name="settings_section_permissions">PERMISSIONS</string>
+    <string name="settings_section_protection">PROTECTION</string>
+    <string name="settings_gesture_hint">Tap box to start/pause · Tap mode label to switch · Long-press box to reset</string>
+
+    <!-- Permission quick-links -->
+    <string name="perm_accessibility">Accessibility</string>
+    <string name="perm_notifications">Notification Access</string>
+    <string name="perm_device_admin">Device Admin</string>
+    <string name="perm_post_notif">Alerts</string>
+    <string name="perm_status_on">ON</string>
+    <string name="perm_status_off">OFF</string>
+    <string name="perm_accessibility_cd">Open Accessibility Settings</string>
+    <string name="perm_notifications_cd">Open Notification Access Settings</string>
+    <string name="perm_device_admin_cd">Open Device Administrator Settings</string>
+    <string name="perm_post_notif_cd">Allow timer notification alerts</string>
+
+    <!-- 3 Protection Toggles -->
+    <string name="toggle_app_lock_title">App Lock</string>
+    <string name="toggle_app_lock_desc">Immediately block non-dock apps and silence notifications even when the timer is stopped.</string>
+    <string name="toggle_adult_block_title">Adult Website Block</string>
+    <string name="toggle_adult_block_desc">Active 24/7 across Chrome, Samsung Internet, Brave, Firefox, Edge, and Opera.</string>
+    <string name="toggle_uninstall_title">Disable App Uninstall</string>
+    <string name="toggle_uninstall_desc">Requires Device Admin and blocks deactivation or App Info until turned off here.</string>
+
+    <!-- Controls -->
+    <string name="action_start">Start</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_customize">Customize</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_minus_cd">Decrease</string>
+    <string name="action_plus_cd">Increase</string>
+
+    <!-- Dock -->
+    <string name="dock_slot_add">Add</string>
+    <string name="dock_slot_empty_cd">Empty dock slot %1$d. Tap to select a study app.</string>
+    <string name="dock_slot_filled_cd">Launch %1$s. Long-press to change when unlocked.</string>
+    <string name="dock_locked_toast">Pause the timer or turn off App Lock to edit the dock.</string>
+    <string name="dock_app_missing_toast">App is no longer installed. Choose another app.</string>
+    <string name="dock_launch_failed_toast">Unable to launch this app.</string>
+
+    <!-- App picker dialog -->
+    <string name="picker_title">Select Dock App</string>
+    <string name="picker_subtitle">Slot %1$d of 3 · Allowed during focus &amp; App Lock</string>
+    <string name="picker_search_hint">Search apps or package name</string>
+    <string name="picker_empty">No matching apps found</string>
+    <string name="picker_clear_slot">Clear Slot</string>
+    <string name="picker_cancel">Cancel</string>
+    <string name="picker_clear_search_cd">Clear search</string>
+
+    <!-- Duration dialog -->
+    <string name="duration_pomodoro_title">Customize Pomodoro</string>
+    <string name="duration_custom_title">Set Custom Timer</string>
+    <string name="label_focus_minutes">Focus Minutes</string>
+    <string name="label_break_minutes">Break Minutes</string>
+    <string name="label_hours">Hours</string>
+    <string name="label_minutes">Minutes</string>
+    <string name="label_seconds">Seconds</string>
+    <string name="duration_zero_error">Please pick at least 10 seconds.</string>
+
+    <!-- Notifications -->
+    <string name="notif_focus_complete_title">Focus session complete</string>
+    <string name="notif_focus_complete_body">Time for a %1$d-minute break.</string>
+    <string name="notif_break_complete_title">Break complete</string>
+    <string name="notif_break_complete_body">Ready for your next %1$d-minute focus block.</string>
+    <string name="notif_custom_complete_title">Timer finished</string>
+    <string name="notif_custom_complete_body">Your custom focus session has ended.</string>
+    <string name="notif_running_prefix">Active · %1$s</string>
+    <string name="notif_paused_prefix">Paused · %1$s</string>
+    <string name="notif_blocking_note">Distractions blocked</string>
+    <string name="notif_break_note">Break active</string>
+
+    <!-- Toasts / Protection feedback -->
+    <string name="settings_open_error">Could not open system settings on this device.</string>
+    <string name="notif_permission_granted">Timer notifications enabled.</string>
+    <string name="notif_permission_denied">Enable notifications to keep timer status visible.</string>
+    <string name="shorts_blocked_toast">Shorts blocked</string>
+    <string name="app_blocked_toast">Blocked by FocusStandby</string>
+    <string name="adult_site_blocked_toast">Blocked adult website</string>
+    <string name="uninstall_guard_toast">Turn off Disable App Uninstall inside FocusStandby first.</string>
+    <string name="admin_enabled_toast">Uninstall protection enabled.</string>
+    <string name="admin_disabled_toast">Uninstall protection disabled.</string>
+    <string name="accessibility_required_toast">Enable Accessibility service to enforce blocking.</string>
+
+    <!-- 4-Block Physics UI -->
+    <string name="block_title_session_time">SESSION TIME</string>
+    <string name="block_title_time">TIME</string>
+    <string name="block_title_stopwatch">STOPWATCH</string>
+    <string name="session_duration_format">%1$02d hr %2$02d min</string>
+    <string name="session_remaining_mini">%1$s left</string>
+    <string name="session_play_cd">Start study session</string>
+    <string name="session_duration_cd">Session duration %1$s. Tap to change hours and minutes.</string>
+    <string name="session_picker_title">Set Session Time</string>
+    <string name="session_zero_error">Please pick at least 1 minute.</string>
+    <string name="session_complete_title">Study session complete</string>
+    <string name="session_complete_body">You completed your planned focus session.</string>
+    <string name="session_started_toast">Session started · %1$s</string>
+    <string name="break_shorts_unlocked_toast">5m break · YouTube Shorts unlocked</string>
+    <string name="focus_shorts_locked_toast">Focus resumed · YouTube Shorts locked</string>
+    <string name="stopwatch_hint_idle">TAP START</string>
+    <string name="stopwatch_hint_running">RUNNING</string>
+    <string name="stopwatch_hint_paused">PAUSED</string>
+    <string name="stopwatch_reset_toast">Stopwatch reset</string>
+
+    <!-- Emergency Exit System -->
+    <string name="emergency_slot_cd">Emergency Pass</string>
+    <string name="emergency_idle_toast">Emergency Pass active during focus sessions</string>
+    <string name="emergency_title">EMERGENCY EXIT</string>
+    <string name="emergency_close_cd">Close emergency dialog</string>
+
+    <string name="emergency_opt_a_title">5-Minute Temporary Pass</string>
+    <string name="emergency_opt_a_desc">Max 1 per session · Adult Block &amp; Uninstall Guard stay active.</string>
+    <string name="emergency_badge_available">1 LEFT</string>
+    <string name="emergency_badge_active">ACTIVE · %1$s</string>
+    <string name="emergency_badge_used">USED</string>
+    <string name="emergency_method_hold">Hold 15s</string>
+    <string name="emergency_method_math">Math</string>
+    <string name="emergency_hold_label">HOLD</string>
+    <string name="emergency_hold_hint">Press and hold continuously for 15 seconds</string>
+    <string name="emergency_math_hint">Solve to unlock 5-minute pass</string>
+    <string name="emergency_math_answer_hint">Answer</string>
+    <string name="emergency_math_submit">Unlock</string>
+    <string name="emergency_math_wrong">Incorrect answer — try again</string>
+    <string name="emergency_pass_granted_toast">5-minute Emergency Pass active</string>
+    <string name="emergency_pass_expired_toast">Emergency Pass expired — focus lock restored</string>
+
+    <string name="emergency_opt_b_title">End Session Early</string>
+    <string name="emergency_opt_b_desc">Requires exact typing + persistent 15-minute cooldown.</string>
+    <string name="emergency_typing_prompt">Type verbatim (copy-paste disabled):</string>
+    <string name="emergency_typing_phrase">I am choosing to end my study session early.</string>
+    <string name="emergency_typing_hint">Type the exact phrase above</string>
+    <string name="emergency_start_cooldown">Start 15-Min Cooldown</string>
+    <string name="emergency_typing_mismatch">Phrase must match exactly.</string>
+    <string name="emergency_cooldown_label">COOLDOWN REMAINING</string>
+    <string name="emergency_cooldown_note">Persists across restarts until timer reaches 00:00.</string>
+    <string name="emergency_confirm_abort">Confirm End Session</string>
+    <string name="emergency_session_ended_toast">Session ended early</string>
+</resources>

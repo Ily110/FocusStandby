@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="oled_black">#FF000000</color>
+    <color name="timer_box_fill">#FF0D0D0D</color>
+    <color name="timer_box_stroke">#26FFFFFF</color>
+
+    <color name="surface_card">#FF0D0D0D</color>
+    <color name="surface_elevated">#FF161616</color>
+    <color name="surface_stroke">#26FFFFFF</color>
+    <color name="surface_stroke_subtle">#1AFFFFFF</color>
+
+    <!-- Monochrome accent palette -->
+    <color name="accent_focus">#FFFFFFFF</color>
+    <color name="accent_focus_dim">#26FFFFFF</color>
+    <color name="accent_break">#FFB8B8B8</color>
+    <color name="accent_break_dim">#1FFFFFFF</color>
+    <color name="accent_stopwatch">#FFFFFFFF</color>
+    <color name="accent_stopwatch_dim">#26FFFFFF</color>
+
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FF888888</color>
+    <color name="text_muted">#FF666666</color>
+    <color name="text_on_accent">#FF000000</color>
+
+    <color name="status_ok">#FFFFFFFF</color>
+    <color name="status_ok_bg">#24FFFFFF</color>
+    <color name="status_warn">#FF888888</color>
+    <color name="status_warn_bg">#12FFFFFF</color>
+    <color name="danger">#FFE5E5E5</color>
+
+    <color name="ripple_light">#28FFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

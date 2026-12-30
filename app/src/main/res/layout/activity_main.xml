@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/oled_black"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- FULL-SCREEN 60FPS PHYSICS CANVAS FOR THE 4 FLOATING BLOCKS -->
+    <FrameLayout
+        android:id="@+id/physicsCanvas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- BLOCK 1: POMODORO (FOCUS / BREAK) -->
+        <FrameLayout
+            android:id="@+id/blockPomodoro"
+            android:layout_width="156dp"
+            android:layout_height="156dp"
+            android:background="@drawable/bg_floating_timer_box"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvPomodoroPhase"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.22"
+                    android:text="@string/label_mode_focus"
+                    android:textAllCaps="true"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPomodoroTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="sans-serif-light"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="25:00"
+                    android:textColor="@color/white"
+                    android:textSize="40sp"
+                    app:autoSizeMaxTextSize="44sp"
+                    app:autoSizeMinTextSize="22sp"
+                    app:autoSizeStepGranularity="2sp"
+                    app:autoSizeTextType="uniform"
+                    tools:ignore="HardcodedText" />
+
+                <ProgressBar
+                    android:id="@+id/pbPomodoroProgress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="78dp"
+                    android:layout_height="2.5dp"
+                    android:layout_marginTop="12dp"
+                    android:indeterminate="false"
+                    android:max="1000"
+                    android:progress="1000"
+                    android:progressDrawable="@drawable/bg_timer_line_progress" />
+
+                <TextView
+                    android:id="@+id/tvSessionRemainingMini"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFeatureSettings="tnum"
+                    android:letterSpacing="0.06"
+                    android:textColor="@color/text_muted"
+                    android:textSize="10sp"
+                    android:visibility="gone"
+                    tools:text="01:54 left"
+                    tools:visibility="visible" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- BLOCK 2: SESSION TIME (Hidden when Play starts session; restored at 00:00) -->
+        <FrameLayout
+            android:id="@+id/blockSessionTime"
+            android:layout_width="156dp"
+            android:layout_height="156dp"
+            android:background="@drawable/bg_floating_timer_box"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="10dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.16"
+                    android:text="@string/block_title_session_time"
+                    android:textAllCaps="true"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSessionDuration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="sans-serif-light"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:minHeight="48dp"
+                    android:text="02 hr 00 min"
+                    android:textColor="@color/white"
+                    android:textSize="19sp"
+                    app:autoSizeMaxTextSize="21sp"
+                    app:autoSizeMinTextSize="13sp"
+                    app:autoSizeStepGranularity="1sp"
+                    app:autoSizeTextType="uniform"
+                    tools:ignore="HardcodedText" />
+
+                <!-- Play Button (48dp touch target, crisp monochrome circle visual) -->
+                <FrameLayout
+                    android:id="@+id/btnSessionPlay"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/session_play_cd"
+                    android:focusable="true">
+
+                    <FrameLayout
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_primary_circle">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="2dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_play"
+                            app:tint="@color/black" />
+                    </FrameLayout>
+                </FrameLayout>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- BLOCK 3: CLOCK (Real-world digital TIME) -->
+        <FrameLayout
+            android:id="@+id/blockClock"
+            android:layout_width="156dp"
+            android:layout_height="156dp"
+            android:background="@drawable/bg_floating_timer_box"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.24"
+                    android:text="@string/block_title_time"
+                    android:textAllCaps="true"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvClockTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="sans-serif-light"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="09:41"
+                    android:textColor="@color/white"
+                    android:textSize="40sp"
+                    app:autoSizeMaxTextSize="44sp"
+                    app:autoSizeMinTextSize="22sp"
+                    app:autoSizeStepGranularity="2sp"
+                    app:autoSizeTextType="uniform"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:id="@+id/tvClockMeta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:letterSpacing="0.12"
+                    android:textAllCaps="true"
+                    android:textColor="@color/text_muted"
+                    android:textSize="10sp"
+                    tools:text="WED 30 DEC" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- BLOCK 4: STOPWATCH (Independent count-up, tap start/pause, long-press reset) -->
+        <FrameLayout
+            android:id="@+id/blockStopwatch"
+            android:layout_width="156dp"
+            android:layout_height="156dp"
+            android:background="@drawable/bg_floating_timer_box"
+            android:clickable="true"
+            android:focusable="true"
+            android:longClickable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.18"
+                    android:text="@string/block_title_stopwatch"
+                    android:textAllCaps="true"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStopwatchTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="sans-serif-light"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="00:00"
+                    android:textColor="@color/white"
+                    android:textSize="40sp"
+                    app:autoSizeMaxTextSize="44sp"
+                    app:autoSizeMinTextSize="20sp"
+                    app:autoSizeStepGranularity="2sp"
+                    app:autoSizeTextType="uniform"
+                    tools:ignore="HardcodedText" />
+
+                <TextView
+                    android:id="@+id/tvStopwatchHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:letterSpacing="0.14"
+                    android:text="@string/stopwatch_hint_idle"
+                    android:textAllCaps="true"
+                    android:textColor="@color/text_muted"
+                    android:textSize="9sp" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- OVERLAY CHROME (Top-right settings circle + bottom liquid-glass 3-app dock) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/chromeOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingStart="20dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="22dp">
+
+        <!-- TOP-RIGHT MINIMAL SETTINGS CIRCLE (Hidden during active session & 5s standby) -->
+        <FrameLayout
+            android:id="@+id/btnSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:clickable="true"
+            android:contentDescription="@string/settings_button_cd"
+            android:focusable="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_settings_circle">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_settings"
+                    app:tint="#E6FFFFFF" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <!-- APPLE-STYLE LIQUID-GLASS BOTTOM DOCK (3 Study Apps + Divider + Emergency Pass) -->
+        <FrameLayout
+            android:id="@+id/dockWrapper"
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:clipChildren="true"
+            android:clipToPadding="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_max="356dp">
+
+            <View
+                android:id="@+id/dockGlassLayer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_liquid_glass_dock" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp">
+
+                <FrameLayout
+                    android:id="@+id/dockSlot0"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:longClickable="true">
+
+                    <ImageView
+                        android:id="@+id/dockIcon0"
+                        android:layout_width="27dp"
+                        android:layout_height="27dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_add"
+                        app:tint="@color/white" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/dockSlot1"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:longClickable="true">
+
+                    <ImageView
+                        android:id="@+id/dockIcon1"
+                        android:layout_width="27dp"
+                        android:layout_height="27dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_add"
+                        app:tint="@color/white" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/dockSlot2"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:longClickable="true">
+
+                    <ImageView
+                        android:id="@+id/dockIcon2"
+                        android:layout_width="27dp"
+                        android:layout_height="27dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_add"
+                        app:tint="@color/white" />
+                </FrameLayout>
+
+                <!-- Translucent 1dp vertical divider separating Emergency Pass -->
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="28dp"
+                    android:background="#26FFFFFF" />
+
+                <!-- Dedicated Slot 4: Emergency Pass -->
+                <FrameLayout
+                    android:id="@+id/emergencySlot"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="0.92"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="@string/emergency_slot_cd"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/emergencyIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_emergency_key"
+                        app:tint="#CCFFFFFF" />
+                </FrameLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>
